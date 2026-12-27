@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plasticity · Neural network lab</title>
+<style>/*CSS*/</style>
+<header>
+<div class="brand"><svg id="logo" viewBox="-22 -22 44 44" aria-hidden="true"></svg>Plasticity</div><span class="tag">Neural network lab</span>
+<nav><button id="historyBtn"><i data-i="history"></i><span>History</span></button><button id="guide"><i data-i="book"></i><span>Lab guide</span></button><button id="reset"><i data-i="reset"></i>Reset</button></nav>
+</header>
+<main>
+<section class="stage">
+<div class="view" id="view">
+<canvas id="brain" aria-label="Drag to rotate the interactive 3D layout of 96 hidden units. Click a node to disable it or select Individual in the lesion controls."></canvas>
+<div class="top"><h1 id="heading">Network view</h1><span id="active"></span> active neurons</div>
+<div class="tools"><button id="mapSwitch"></button><div class="zoom"><button aria-label="Zoom out" id="minus">−</button><button aria-label="Zoom in" id="plus">+</button><button aria-label="Fit network" id="fit"><i data-i="fit"></i></button></div>
+</div>
+<div id="weights" hidden>
+<div class="row"><span id="scaleText"></span><button id="change">Show changes</button></div>
+<canvas id="matrix" aria-label="Weights of surviving hidden units"></canvas>
+<div class="key"><span><b></b>Positive</span><span><b style="background:#b18aff"></b>Negative</span><span><b style="background:#444b59"></b>Disabled</span></div>
+</div>
+<div id="tip"></div>
+<div class="orbit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7c-3 1-5 2.8-5 5 0 3.2 4.5 5 10 5s10-1.8 10-5c0-2.2-2-4-5-5M5 3l3 4-4 3"/><circle cx="12" cy="12" r="2.6"/></svg>Drag to rotate</div>
+<div class="bottom"><div class="key"><span><b></b>Firing</span><span><b></b>Resting</span><span><b></b>Disabled</span></div><span class="hint"><i data-i="mouse"></i><span id="hint">Click a neuron to disable it</span></span></div>
+</div>
+<div class="readout">
+<div class="input"><canvas id="digit" width="96" height="96"></canvas><div><div class="label" id="source">Test digit</div><div class="samples"><button id="next"><i data-i="shuffle"></i>Shuffle</button><button id="draw"><i data-i="pen"></i>Draw</button></div></div></div>
+<div class="result"><div class="label">Prediction</div><div class="pred"><strong id="pred"></strong><span id="check"></span></div></div>
+<div class="bars"><div class="label">Class probabilities</div><div id="probs"></div></div>
+</div>
+</section>
+<aside>
+<section class="stats">
+<div class="row"><h2>Test accuracy <button class="info" aria-label="About this metric" id="about"><i data-i="info"></i></button></h2><span id="state"></span></div>
+<div class="numbers"><strong id="score"></strong><span id="delta"></span></div>
+<div id="graph"></div>
+<div class="row axis"><span id="legend">Training</span><span id="epochs"></span></div>
+</section>
+<section class="lesion">
+<h2><i data-i="zap"></i>Lesion</h2>
+<div class="tabs" id="modes"><button>Random</button><button>Region</button><button>Individual</button></div>
+<div id="params">
+<div class="row"><label for="size">Damage level</label><output id="amount"></output></div>
+<input type="range" id="size" min="5" max="95" step="5" value="75">
+</div>
+<div id="single" hidden><label for="unit">Neuron ID</label><select id="unit"></select></div>
+<button id="damage" class="cta"><i data-i="zap"></i>Apply lesion</button>
+</section>
+<section class="recovery">
+<h2><i data-i="activity"></i>Recovery</h2>
+<label class="select"><select id="method" aria-label="Recovery strategy"><option value="both">Compare both strategies</option><option value="full">Full retraining</option><option value="output">Output only</option></select></label>
+<button class="cta dark" id="recover"></button>
+<div id="message" role="status"></div>
+</section>
+</aside>
+</main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<script>/*JS*/</script>
+</html>
