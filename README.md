@@ -2,7 +2,7 @@
 
 Can a classifier recover a learned skill after losing three quarters of its hidden units?
 
-[Captioned demo](demo.mp4) · [Trial data](mask-comparison.csv) · [Screenshots](screenshots/)
+**[Launch the lab](https://misterantoniochow-gif.github.io/Plasticity/)** · [Captioned demo](https://misterantoniochow-gif.github.io/Plasticity/demo.mp4) · [Trial data](mask-comparison.csv) · [Screenshots](screenshots/)
 
 ![Plasticity classifying a handwritten seven](screenshots/01-network.png)
 
